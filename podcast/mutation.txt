@@ -1,0 +1,30 @@
+PASS displayed labels and values 1
+PASS displayed labels and values 2
+PASS displayed labels and values 3
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    [
+      'Snapshot',
+      68445
+    ],
+...
+      'Episode minimum',
++     5916
+-     6377
+    ],
+    [
+      'Content filter',
+      5916
+    ],
+
+    at /tmp/mutate/render_test.js:17:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

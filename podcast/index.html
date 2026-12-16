@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Podcast Opportunity Explorer · Kellen Downey</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="../">← Kellen Downey</a><span>ACQUISITIONS &nbsp; / &nbsp; PODCAST INDEX</span><a href="https://github.com/kellendowney/kellendowney.github.io/blob/main/podcast/README.md">Method ↗</a></header>
+<main>
+<div class="intro"><div><small>RESEARCH DESK &nbsp; / &nbsp; 28 NOV 2026 · UTC</small>
+<h1>Podcast Opportunity Explorer</h1><p>Build a listening list from 68,445 feeds. Compare publishing histories before requesting audience or rights data.</p></div>
+<a class="watch" href="demo.mp4">▶ Watch the walkthrough</a></div>
+<nav aria-label="Research briefs"><b>Try a brief</b><button data-case="0">Crime · new in 90 days</button><button data-case="1">Kids · primary only</button><button data-case="2">Music · Spanish</button><button data-case="3">Health · weekly fit</button><button id="reset">Reset</button></nav>
+<form id="filters">
+<label>Category<select id="cat"><option value="true crime">True Crime</option><option value="kids">Kids</option><option value="music">Music</option><option value="health">Health</option></select></label>
+<label>Match<select id="match"><option value="all">Any category</option><option value="main">Primary only</option></select></label>
+<label>Language<select id="lang"><option value="en">English · all</option><option value="es">Spanish · all</option></select></label>
+<label>Last release<select id="days"><option>30</option><option>60</option><option selected>90</option><option>180</option></select></label>
+<label>Explicit flag<select id="flag"><option value="any">Any</option><option value="0">Non-explicit</option><option value="1">Explicit</option></select></label>
+<label>Min. episodes<input id="min" inputmode="numeric" value="20"></label>
+<label>Discovery (0–9)<input id="floor" inputmode="numeric" value="0"></label>
+<label>Order by<select id="sort"><option value="review">Weekly fit</option><option value="pace">Releases/mo</option><option value="latest">Most recent</option><option value="discovery">Discovery</option></select></label>
+<label class="check"><input type="checkbox" id="added">Only additions vs. 30 days</label><label class="check" id="storybox" hidden><input type="checkbox" id="stories">Shortlist stories only · exclude parenting tags</label><button class="go" disabled>Apply filters →</button></form>
+<p class="note">Window in days ending Nov 28, 2026 at 23:05 UTC. Counts stop at 1,000. A 1,000+ catalog may be larger. A non-explicit tag does not certify child safety.</p>
+<div role="status" id="status">Loading the verified snapshot…</div>
+<div id="results" hidden>
+<div id="tiles"></div><p id="summary"></p>
+<details><summary>How do the rankings and counts work?</summary><p>Weekly fit puts primary matches first. Within each group, recent releases earn up to 60 points, closeness to 4.35 releases/month earns 30, and a catalog of 100 episodes earns 10. Recent activity helps prioritize outreach. Monthly pace helps find weekly programming. Depth gives editors more material to sample. Ties use latest release, episode count, then ID.</p>
+<p>Monthly pace averages release intervals across the observed catalog. It cannot measure consistency or gaps. Capped counts, missing dates and spans under 30 days earn no pace points. Discovery is the source popularityScore, an opaque directory signal, never audience or revenue. Alternative sorts take priority over weekly fit.</p>
+<p>We keep the first qualifying row per usable GUID, retaining blank and shared placeholder IDs. The shortlist takes the first ten distinct author labels, keeping unknowns separate. Different feeds can still represent one show. Counts precede the optional 30-day comparison. Categories and owners are self-reported.</p></details>
+<section><div class="toolbar"><h2 id="heading">Listening list</h2><button id="toggle">Browse all</button><button id="csv">Export shortlist ↓</button></div>
+<input type="search" id="find" placeholder="Find a title, author or feed ID across matches" aria-label="Find a feed">
+<div class="split"><div><div id="cards"></div><div id="pager"></div></div><aside><small>COMPARE FEEDS &nbsp; / &nbsp; SELECT UP TO TWO</small><div id="compare"></div></aside></div>
+</section></div>
+<footer>Independent portfolio edition by Kellen Downey · Based on the <a href="https://github.com/JoanneY416/DSO576-project">USC Marshall M7 team project</a>. English and Spanish variants across four briefs. <a href="validation.pdf">Validation report</a> · <a href="https://github.com/kellendowney/kellendowney.github.io/tree/main/podcast">Source &amp; tests</a></footer>
+</main><script src="engine.js"></script><script src="app.js"></script></html>

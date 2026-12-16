@@ -4,7 +4,7 @@
   const host = document.getElementById('podcast-lab');
   if (!host) return;
   const evidenceRoot = 'https://github.com/JoanneY416/DSO576-project/blob/00122879d37b2b8a1ddf20aaa166dfe0323d610e/';
-  const appUrl = 'https://dso576-project-podcast-index.streamlit.app/';
+  const appUrl = 'https://kellendowney.github.io/podcast/';
   let restricted = false;
   let currentStep = 0;
   const steps = ['Screen', 'Verify', 'Interpret'];
@@ -12,7 +12,7 @@
   host.innerHTML = `
     <div class="pd-shell">
       <div class="pd-topline"><span class="pd-kicker">03 / THE INTERACTIVE CASE</span><span class="pd-data-label">Podcast Opportunity Explorer</span></div>
-      <div class="pd-intro"><h2 id="podcast-lab-title">Look beyond<br>the <em>number.</em></h2><div><p>A shortlist can be numerically correct and still need a closer look. Walk through my independent check of our team’s podcast application.</p><a class="pd-project-link" href="#projects" data-podcast-project>Explore the full project <span aria-hidden="true">↗</span></a></div></div>
+      <div class="pd-intro"><h2 id="podcast-lab-title">Look beyond<br>the <em>number.</em></h2><div><p>A shortlist can be numerically correct and still need a closer look. Walk through my independent check of our team’s podcast application.</p><a class="pd-project-link" href="/podcast/">Open the updated explorer <span aria-hidden="true">↗</span></a></div></div>
       <div class="pd-audit" aria-labelledby="pd-audit-title">
         <div class="pd-audit-heading"><h3 id="pd-audit-title">From search result to sound judgment.</h3><p>HISTORICAL SAMPLE AUDIT · 08 NOV 2026</p></div>
         <div class="pd-step-tabs" role="tablist" aria-label="Validation walkthrough">${steps.map((name,i)=>`<button type="button" id="pd-step-${i}" role="tab" aria-controls="pd-step-panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-audit-step="${i}"><span class="pd-step-number">0${i+1}</span><span>${name}</span><span class="pd-step-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
@@ -22,12 +22,12 @@
       </div>
       <div class="pd-evidence-links"><a href="${evidenceRoot}Kellen_Downey_Module_11_Case.pdf" target="_blank" rel="noopener">Read my validation case <span aria-hidden="true">↗</span></a><a href="${evidenceRoot}check_kellen_case.py" target="_blank" rel="noopener">Inspect the Python check <span aria-hidden="true">↗</span></a><a href="${evidenceRoot}change-requests.md" target="_blank" rel="noopener">See proposed changes <span aria-hidden="true">↗</span></a></div>
       <details class="pd-live-app">
-        <summary><span><span class="pd-live-label">TRY IT YOURSELF</span><strong>Explore the live team app</strong></span><span class="pd-expand-icon" aria-hidden="true">+</span></summary>
-        <div class="pd-live-content"><div class="pd-app-toolbar"><p id="pd-app-help">Choose filters in the app’s sidebar, then select <strong>Search feeds</strong>.</p><a class="pd-open-app" href="${appUrl}" target="_blank" rel="noopener" data-podcast-launch>Open full app <span aria-hidden="true">↗</span></a></div>
-        <div class="pd-app-frame"><iframe data-src="${appUrl}?embed=true" title="Podcast Opportunity Explorer — live USC team application" aria-describedby="pd-app-help pd-app-availability" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
-        <p class="pd-availability" id="pd-app-availability">If the app is waking up or does not load here, use <a href="${appUrl}" target="_blank" rel="noopener" data-podcast-launch>Open full app</a>. On a small screen, expand the app’s sidebar to find the filters.</p></div>
+        <summary><span><span class="pd-live-label">TRY IT YOURSELF</span><strong>Explore the updated app</strong></span><span class="pd-expand-icon" aria-hidden="true">+</span></summary>
+        <div class="pd-live-content"><div class="pd-app-toolbar"><p id="pd-app-help">Choose a brief or select <strong>Apply filters</strong>.</p><a class="pd-open-app" href="${appUrl}" target="_blank" rel="noopener" data-podcast-launch>Open full app <span aria-hidden="true">↗</span></a></div>
+        <div class="pd-app-frame"><iframe data-src="${appUrl}?embed=true" title="Podcast Opportunity Explorer — portfolio edition" aria-describedby="pd-app-help pd-app-availability" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
+        <p class="pd-availability" id="pd-app-availability"><a href="/podcast/">Open full screen</a> for side-by-side review.</p></div>
       </details>
-      <div class="pd-footnote"><p><strong>Final team release · December 2026.</strong> The live app now uses a complete 68,445-feed decision scope from the November 28, 2026 snapshot, covering English and Spanish variants in four categories. The updated Kids case returns 6,283 eligible feeds with Any and 5,826 with Not explicit only. Separate episode (6,377) and content (5,916) stages are now visible before deduplication. Results remain a research queue, not acquisition recommendations. The interactive audit above preserves the original November 8 sample results. <a href="https://github.com/JoanneY416/DSO576-project/blob/0cb24cb01fc554b67cd7ece78ea3896a9ac0a32a/validation.md" target="_blank" rel="noopener">Read final validation ↗</a></p><div><a href="https://github.com/JoanneY416/DSO576-project" target="_blank" rel="noopener">Team source code ↗</a><a href="https://www.youtube.com/watch?v=ZsCTqS07-Hw" target="_blank" rel="noopener">Team demo video ↗</a><a href="${appUrl}" target="_blank" rel="noopener" data-podcast-launch>Open full app ↗</a></div></div>
+      <div class="pd-footnote"><p><strong>Independent extension · December 2026.</strong> The original sample audit appears above. The updated app screens 68,445 feeds. For Kids, 6,377 meet the episode minimum, 5,916 pass the non-explicit filter and 5,858 remain after duplicate checks.</p><div><a href="/podcast/">Open explorer ↗</a><a href="/podcast/validation.pdf">Read validation ↗</a><a href="/podcast/demo.mp4">Watch the case ↗</a></div></div>
     </div>`;
 
   const panel = host.querySelector('#pd-step-panel');

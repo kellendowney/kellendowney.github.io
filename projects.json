@@ -49,34 +49,38 @@
     "id": "podcast",
     "category": "analytics",
     "title": "Podcast Opportunity Explorer",
-    "meta": "Decision support · USC Marshall · Live team demo",
-    "summary": "Building a research queue from 6,000 podcast feeds—and checking whether the results support the decision.",
-    "tags": "Python / SQL / Streamlit / pytest",
+    "meta": "Decision support · USC Marshall · Independent extension",
+    "summary": "Narrow 68,445 feeds to ten listening candidates, compare release histories and inspect the evidence behind each pick.",
+    "tags": "Python / SQLite / JavaScript",
     "art": "podcast",
     "problem": "How can a podcast buyer narrow a massive feed database into a practical shortlist without losing sight of data quality or screening assumptions?",
     "contribution": "On our DSO 576 team, I contributed the application architecture and screening specification, then audited the current MVP against a concrete acquisition-research decision. I independently recomputed two live searches from the CSV, checked the returned feed IDs, and investigated whether “not explicit” could support a child-focused shortlist.",
-    "approach": "The current Streamlit demo screens a 6,000-feed Podcast Index course sample by category, language, activity window, episode history, explicit-content preference, and discovery score. My November 8 audit used standard-library CSV processing independently of the app. Activity is anchored to the sample’s August 31, 2026 snapshot; repeated nonblank Podcast GUIDs are deduplicated.",
-    "outcome": "The independent audit reproduced seven feeds with explicit preference set to Any and six with Not explicit only. It traced a misleading funnel label: the episode-minimum card also includes the explicit-content filter. It also showed why a feed not marked explicit is not evidence of suitability for children. I documented two proposed changes (CR-09 and CR-10), with live screenshots and source-backed reasoning; these requests remain open in the audited version. The team’s earlier one-shot specification earned 5/5 in instructor feedback; its earlier 45-test result applies to that separate instructor build, not this current audit.",
-    "roleBrief": "Application specification, independent numerical checks, and decision-focused validation on a collaborative team.",
-    "methodBrief": "Python · CSV audit · pandas · Streamlit · Data validation",
-    "resultBrief": "Reproduced two live searches; documented a funnel-label issue and limits of explicit-content metadata.",
+    "approach": "I extended our team’s November 2026 Podcast Index screen with primary-category matching, release-rate analysis, feed-ID comparisons and an exportable listening list. Independent SQL checks cover all six reference cases.",
+    "outcome": "The revised screen restores 32 non-explicit Kids feeds lost to a shared placeholder identifier. In True Crime, 157 of 423 additional leads list the category first. A side-by-side review shows why the second-ranked feed better fits a factual series brief.",
+    "roleBrief": "Team specification and audit · Independent product extension",
+    "methodBrief": "Python · SQLite · JavaScript · regression testing",
+    "resultBrief": "Six eligible ID sets and 42 displayed counts checked against SQL.",
     "featured": true,
     "documents": [
       {
-        "label": "Open the live team app",
-        "href": "https://dso576-project-podcast-index.streamlit.app/"
+        "label": "Open the explorer",
+        "href": "https://kellendowney.github.io/podcast/"
+      },
+      {
+        "label": "Watch the 42-second case",
+        "href": "https://kellendowney.github.io/podcast/demo.mp4"
+      },
+      {
+        "label": "Read validation",
+        "href": "https://kellendowney.github.io/podcast/validation.pdf"
+      },
+      {
+        "label": "Source and tests",
+        "href": "https://github.com/kellendowney/kellendowney.github.io/tree/main/podcast"
       },
       {
         "label": "View the team repository",
         "href": "https://github.com/JoanneY416/DSO576-project"
-      },
-      {
-        "label": "My validation case · PDF",
-        "href": "https://github.com/JoanneY416/DSO576-project/blob/00122879d37b2b8a1ddf20aaa166dfe0323d610e/Kellen_Downey_Module_11_Case.pdf"
-      },
-      {
-        "label": "Independent Python audit",
-        "href": "https://github.com/JoanneY416/DSO576-project/blob/00122879d37b2b8a1ddf20aaa166dfe0323d610e/check_kellen_case.py"
       },
       {
         "label": "Proposed changes · CR-09 & CR-10",
